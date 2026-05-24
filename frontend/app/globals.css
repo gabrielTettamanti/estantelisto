@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode (Tailwind v4 syntax) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #f8fafc;
+  --color-bg-elevated: #ffffff;
+  --color-fg: #0f172a;
+  --color-fg-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-accent: #0f172a;
+  --color-accent-fg: #ffffff;
+}
+
+.dark {
+  --color-bg: #0b1220;
+  --color-bg-elevated: #111827;
+  --color-fg: #e2e8f0;
+  --color-fg-muted: #94a3b8;
+  --color-border: #1f2937;
+  --color-accent: #e2e8f0;
+  --color-accent-fg: #0b1220;
+  color-scheme: dark;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Reusable input class */
+.form-input {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-fg);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-input:focus {
+  border-color: var(--color-fg);
+  box-shadow: 0 0 0 1px var(--color-fg);
+}
+.form-input::placeholder {
+  color: var(--color-fg-muted);
+}
